@@ -11,7 +11,10 @@ from google.genai import types
 from langgraph.graph import StateGraph, START, END
 
 gemini_key = os.getenv("GEMINI_KEY")
-client = genai.Client(api_key=gemini_key)
+client = genai.Client(
+    api_key=gemini_key,
+    http_options=types.HttpOptions(api_version="v1beta"),
+)
 
 DB_CONFIG = {
         "host":     settings.db_host,
