@@ -7,7 +7,10 @@ from google import genai
 load_dotenv() 
 
 gemini_key = os.getenv("GEMINI_KEY")
-client = genai.Client(api_key=gemini_key)
+client = genai.Client(
+    api_key=os.getenv("GEMINI_KEY"),
+    http_options=types.HttpOptions(api_version="v1beta"),
+)
 
 class Embedder:
     def __init__(self, embed_text):
